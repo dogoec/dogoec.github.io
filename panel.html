@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="33r">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Panel del dueño · Dogo</title>
@@ -159,6 +160,23 @@ input.txt,select.txt{border:1px solid var(--line);border-radius:10px;padding:9px
 .cargando{opacity:.55;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* crédito powered by 33r */
+:root{--by33r-color:#c6e05a;--by33r-color-claro:#4f6228}
+.by33r{--n:var(--by33r-color,currentColor);display:inline-flex;gap:.45em;align-items:baseline;font:500 11px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:lowercase;color:inherit;text-decoration:none}
+.by33r span{opacity:.62;transition:opacity .2s}
+.by33r b{font-weight:800;font-size:1.3em;letter-spacing:.05em;color:transparent;-webkit-text-stroke:.7px var(--n);text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n);animation:by33r-glow 3.2s ease-in-out infinite}
+@supports not (-webkit-text-stroke:1px #000){.by33r b{color:var(--n)}}
+.by33r:hover span,.by33r:focus-visible span{opacity:1}
+.by33r:focus-visible{outline:2px solid var(--n);outline-offset:4px;border-radius:3px}
+@keyframes by33r-glow{0%,100%{text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n)}50%{text-shadow:0 0 4px var(--n),0 0 11px var(--n),0 0 22px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r b{animation:none}}
+/* variante para pies de fondo CLARO */
+.by33r--light{--n:var(--by33r-color-claro,var(--by33r-color))}
+.by33r--light b{-webkit-text-stroke:.8px var(--n);text-shadow:0 0 2px var(--n),0 0 6px var(--n);animation:by33r-glow-l 3.2s ease-in-out infinite}
+@keyframes by33r-glow-l{0%,100%{text-shadow:0 0 2px var(--n),0 0 5px var(--n)}50%{text-shadow:0 0 3px var(--n),0 0 8px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r--light b{animation:none}}
+.pie-33r{display:flex;justify-content:center;padding:32px 0 4px;color:var(--ink-2)}
+.login-33r{display:flex;justify-content:center;padding-top:4px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -354,6 +372,7 @@ input.txt,select.txt{border:1px solid var(--line);border-radius:10px;padding:9px
       </div>
     </div>
   </section>
+  <footer class="pie-33r"><a class="by33r by33r--light" href="https://33rec.github.io/?utm_source=dogo&amp;utm_medium=powered_by&amp;utm_campaign=credit" target="_blank" rel="noopener" referrerpolicy="origin" title="Sitio y sistema hechos por 33r" aria-label="powered by 33r, sitio hecho por 33r"><span>powered by</span> <b>33r</b></a></footer>
 </main>
 </div>
 
@@ -370,6 +389,7 @@ input.txt,select.txt{border:1px solid var(--line);border-radius:10px;padding:9px
     <p class="err" id="l-err" role="alert"></p>
     <button class="btn btn-1" type="submit" id="l-btn" style="width:100%;justify-content:center;padding:13px">Entrar</button>
     <button type="button" class="link" id="l-modo">¿Te invitaron al equipo? Usa tu código</button>
+    <div class="login-33r"><a class="by33r by33r--light" href="https://33rec.github.io/?utm_source=dogo&amp;utm_medium=powered_by&amp;utm_campaign=credit" target="_blank" rel="noopener" referrerpolicy="origin" title="Sitio y sistema hechos por 33r" aria-label="powered by 33r, sitio hecho por 33r"><span>powered by</span> <b>33r</b></a></div>
   </form>
 </div>
 

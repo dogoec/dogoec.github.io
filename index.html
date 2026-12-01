@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="33r">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dogo · Snacks de un solo ingrediente para perros</title>
 <meta name="description" content="Patitas de pollo, pulmón y orejas de res, aros y tráquea deshidratados. Un solo ingrediente, sin conservantes. Arma tu pedido y lo confirmamos por WhatsApp.">
@@ -264,9 +265,24 @@ label.campo{display:grid;gap:6px;font-size:13.5px;font-weight:700}
 .pop{animation:pop .4s var(--ease)}
 @keyframes pop{50%{transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ok-ico{stroke-dashoffset:0}}
+/* crédito powered by 33r */
+:root{--by33r-color:#c6e05a;--by33r-color-claro:#4f6228}
+.by33r{--n:var(--by33r-color,currentColor);display:inline-flex;gap:.45em;align-items:baseline;font:500 11px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:lowercase;color:inherit;text-decoration:none}
+.by33r span{opacity:.62;transition:opacity .2s}
+.by33r b{font-weight:800;font-size:1.3em;letter-spacing:.05em;color:transparent;-webkit-text-stroke:.7px var(--n);text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n);animation:by33r-glow 3.2s ease-in-out infinite}
+@supports not (-webkit-text-stroke:1px #000){.by33r b{color:var(--n)}}
+.by33r:hover span,.by33r:focus-visible span{opacity:1}
+.by33r:focus-visible{outline:2px solid var(--n);outline-offset:4px;border-radius:3px}
+@keyframes by33r-glow{0%,100%{text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n)}50%{text-shadow:0 0 4px var(--n),0 0 11px var(--n),0 0 22px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r b{animation:none}}
+/* variante para pies de fondo CLARO */
+.by33r--light{--n:var(--by33r-color-claro,var(--by33r-color))}
+.by33r--light b{-webkit-text-stroke:.8px var(--n);text-shadow:0 0 2px var(--n),0 0 6px var(--n);animation:by33r-glow-l 3.2s ease-in-out infinite}
+@keyframes by33r-glow-l{0%,100%{text-shadow:0 0 2px var(--n),0 0 5px var(--n)}50%{text-shadow:0 0 3px var(--n),0 0 8px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r--light b{animation:none}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Dogo","description":"Snacks de un solo ingrediente para perros","image":"assets/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Quito","addressCountry":"EC"},"areaServed":["Quito","Ambato"],"priceRange":"$2,50 – $8,00"}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Dogo","description":"Snacks de un solo ingrediente para perros","image":"assets/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Quito","addressCountry":"EC"},"areaServed":["Quito","Ambato"],"priceRange":"$2,50 – $8,00","creator":{"@type":"Organization","name":"33r","url":"https://33rec.github.io/"}}
 </script>
 </head>
 <body>
@@ -402,7 +418,7 @@ label.campo{display:grid;gap:6px;font-size:13.5px;font-weight:700}
     <div><h3>Pedidos</h3><ul><li>Envío <span id="envio-txt2"></span></li><li>Gratis desde <span class="gratis2"></span></li><li>Transferencia o efectivo</li></ul></div>
     <div><h3>Contacto</h3><ul><li><a class="wa-link" href="#">WhatsApp</a></li><li data-t="horario"></li><li><span data-t="ciudad"></span> y Ambato, Ecuador</li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 Dogo. Snacks para perros hechos en <span data-t="ciudad"></span>.</span><span>No reemplaza la alimentación principal de tu perro.</span></div>
+  <div class="legal"><span>© 2026 Dogo. Snacks para perros hechos en <span data-t="ciudad"></span>.</span><span>No reemplaza la alimentación principal de tu perro.</span><a class="by33r" href="https://33rec.github.io/?utm_source=dogo&amp;utm_medium=powered_by&amp;utm_campaign=credit" target="_blank" rel="noopener" referrerpolicy="origin" title="Sitio y sistema hechos por 33r" aria-label="powered by 33r, sitio hecho por 33r"><span>powered by</span> <b>33r</b></a></div>
 </div></footer>
 
 <div class="barra" id="barra" role="region" aria-label="Resumen del pedido">
