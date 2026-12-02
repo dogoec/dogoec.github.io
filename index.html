@@ -253,6 +253,41 @@ label.campo{display:grid;gap:6px;font-size:13.5px;font-weight:700}
 .ok-ico{stroke-dasharray:60;stroke-dashoffset:60;animation:dibuja .6s var(--ease) forwards}
 @keyframes dibuja{to{stroke-dashoffset:0}}
 
+/* paseos y actividad (perfil energía: 0.2–0.4 s, rebote leve) */
+.pas-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:start}
+.pas-foto{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--oliva)}
+.pas-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.pas-sello{position:absolute;top:18px;right:18px;width:96px;height:96px;border-radius:50%;background:var(--lima);color:var(--noche);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pas-sello b{font-family:var(--serif);font-size:38px;line-height:.85}
+.pas-sello small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-top:4px}
+.pas-sello::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(14,18,11,.45);border-radius:50%}
+.pas-chip{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;align-items:center;background:rgba(14,18,11,.8);color:var(--crema);border:1px solid rgba(198,224,90,.35);border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:600}
+.pas-chip .ico{width:18px;height:18px;color:var(--lima);flex:none}
+.planes{border:0;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.planes legend{color:var(--lima);margin-bottom:14px;padding:0}
+.plan{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-content:start;border:1.5px solid rgba(241,236,224,.18);border-radius:16px;padding:16px;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1),border-color .2s,background-color .2s}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan-t b{display:block;font-family:var(--serif);font-size:20px;line-height:1.1}
+.plan-t em{font-style:normal;font-size:12.5px;color:var(--crema-2)}
+.plan-p{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--lima);line-height:1}
+.plan small{grid-column:1/-1;color:var(--crema-2);font-size:13.5px;line-height:1.4}
+.plan:has(input:checked){border-color:var(--lima);background:rgba(198,224,90,.1);transform:translateY(-3px)}
+.plan:has(input:focus-visible){outline:2px solid var(--lima);outline-offset:3px}
+.plan:active{transform:scale(.97)}
+.pas-inc{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14.5px}
+.pas-inc li{display:flex;gap:10px;align-items:baseline}
+.pas-inc li::before{content:"";flex:none;width:14px;height:8px;border-left:2px solid var(--lima);border-bottom:2px solid var(--lima);transform:rotate(-45deg) translateY(-3px)}
+.pas-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(241,236,224,.05);border:1px solid rgba(241,236,224,.12);border-radius:var(--r);padding:18px}
+.pas-form label{display:grid;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--crema-2)}
+.pas-form input,.pas-form select{font:inherit;font-size:15px;font-weight:500;letter-spacing:0;color:var(--crema);background:rgba(14,18,11,.6);border:1.5px solid rgba(241,236,224,.2);border-radius:12px;padding:12px;width:100%;min-width:0}
+.pas-form select option{color:var(--tinta)}
+.pas-form input:focus,.pas-form select:focus{outline:none;border-color:var(--lima)}
+.pas-form .btn{grid-column:1/-1;margin-top:4px}
+.pas-form .btn:active{transform:scale(.97)}
+@media (max-width:960px){.pas-grid{grid-template-columns:1fr;gap:32px}.pas-foto{aspect-ratio:4/3}.pas-foto img{object-position:50% 55%}}
+@media (max-width:640px){.planes{grid-template-columns:1fr}.pas-inc{grid-template-columns:1fr}.pas-form{grid-template-columns:1fr 1fr;padding:14px}.pas-sello{width:80px;height:80px}.pas-sello b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.plan,.plan:has(input:checked),.plan:active,.pas-form .btn:active{transform:none}}
+
 /* movimiento (perfil producto: 0.4–0.6 s) */
 @supports (animation-timeline: view()){
   .ap{animation:sube linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
@@ -308,7 +343,7 @@ label.campo{display:grid;gap:6px;font-size:13.5px;font-weight:700}
 
 <nav class="menu" aria-label="Principal"><div class="wrap">
   <a class="logo" href="#" aria-label="Dogo, inicio">dogo<i>.</i></a>
-  <div class="menu-links"><a href="#para-quien">Para quién</a><a href="#catalogo">Catálogo</a><a href="#proceso">Cómo lo hacemos</a><a href="#faq">Preguntas</a></div>
+  <div class="menu-links"><a href="#para-quien">Para quién</a><a href="#catalogo">Catálogo</a><a href="#proceso">Cómo lo hacemos</a><a href="#paseos">Paseos</a><a href="#faq">Preguntas</a></div>
   <button class="btn btn-carro" type="button" data-abrir aria-label="Ver mi pedido"><svg class="ico" style="width:18px;height:18px"><use href="#i-carro"/></svg>Pedido <b id="n-carro">0</b></button>
 </div></nav>
 
@@ -394,6 +429,40 @@ label.campo{display:grid;gap:6px;font-size:13.5px;font-weight:700}
   </div>
 </div></section>
 
+<section id="paseos" class="verde paseos"><div class="wrap">
+  <div class="cab-sec ap">
+    <div><span class="rotulo">05 · Paseos y actividad</span><h2><span class="fino">El snack en la bolsa,</span><span class="grueso">los kilómetros en las patas.</span></h2></div>
+    <p>Paseos y actividad física para tu perro en <span data-t="ciudad"></span>. Lo recogemos en tu puerta, lo cansamos bien y te lo devolvemos feliz.</p>
+  </div>
+  <div class="pas-grid">
+    <figure class="pas-foto ap">
+      <img src="assets/perro-2.jpg" width="640" height="794" loading="lazy" alt="Perro con arnés azul sentado en un sendero de montaña">
+      <span class="pas-sello" aria-hidden="true"><b>3</b><small>perros máx.<br>por paseo</small></span>
+      <figcaption class="pas-chip"><svg class="ico"><use href="#i-pin"/></svg>Fotos y ruta por WhatsApp en cada paseo</figcaption>
+    </figure>
+    <div class="pas-lado ap">
+      <fieldset class="planes"><legend class="rotulo">Elige el plan</legend>
+        <label class="plan"><input type="radio" name="plan" value="Paseo de 1 h" data-precio="$10" checked><span class="plan-t"><b>Paseo</b><em>1 hora</em></span><span class="plan-p">$10</span><small>Caminata con olfateo por su barrio o el parque más cercano.</small></label>
+        <label class="plan"><input type="radio" name="plan" value="Activo de 1 h 20 min" data-precio="$15"><span class="plan-t"><b>Activo</b><em>1 h 20 min</em></span><span class="plan-p">$15</span><small>Trote, pelota y juegos de olfato para los que nunca se cansan.</small></label>
+        <label class="plan"><input type="radio" name="plan" value="Semana Dogo (5 paseos de 1 h, lunes a viernes)" data-precio="$45"><span class="plan-t"><b>Semana Dogo</b><em>5 paseos de 1 hora</em></span><span class="plan-p">$45</span><small>De lunes a viernes, a la misma hora. Ahorras $5.</small></label>
+      </fieldset>
+      <ul class="pas-inc">
+        <li>Máximo 3 perros por paseo</li>
+        <li>Fotos y ruta de cada salida por WhatsApp</li>
+        <li>Agua, fundas y un snack Dogo al terminar</li>
+        <li>Primer encuentro gratis para conocerlo</li>
+      </ul>
+      <form class="pas-form" id="f-paseo">
+        <label>Tu perro<input name="perro" autocomplete="off" placeholder="Nombre"></label>
+        <label>Tamaño<select name="tam"><option>Pequeño</option><option selected>Mediano</option><option>Grande</option></select></label>
+        <label>Sector<input name="sector" required placeholder="Ej.: La Carolina"></label>
+        <label>Horario<select name="hora"><option>Mañana</option><option>Mediodía</option><option>Tarde</option></select></label>
+        <button class="btn btn-lima" type="submit"><svg class="ico" style="width:18px;height:18px"><use href="#i-wa"/></svg>Agendar por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+
 <section id="faq" class="claro" style="background:var(--papel-2)"><div class="wrap faq">
   <div class="ap">
     <h2><span class="fino">Lo que</span><span class="grueso">siempre preguntan</span></h2>
@@ -451,6 +520,16 @@ label.campo{display:grid;gap:6px;font-size:13.5px;font-weight:700}
   document.querySelectorAll('.gratis2').forEach(e => e.textContent = usd(T.envio.gratisDesde).replace(',00', ''));
   const waHola = 'https://wa.me/' + T.wa + '?text=' + encodeURIComponent('Hola Dogo, quiero información de los snacks para mi perro.');
   document.querySelectorAll('.wa-link').forEach(a => { a.href = waHola; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('wa_info')); });
+  // paseos: el pedido sale armado por WhatsApp
+  const fPaseo = document.getElementById('f-paseo');
+  if (fPaseo) fPaseo.addEventListener('submit', e => {
+    e.preventDefault();
+    const plan = document.querySelector('input[name="plan"]:checked'), d = new FormData(fPaseo);
+    const txt = ['Hola Dogo, quiero agendar paseos para mi perro.', `Plan: ${plan.value} (${plan.dataset.precio})`, `Perro: ${(d.get('perro') || '').trim() || 'sin nombre'} · ${d.get('tam')}`, `Sector: ${(d.get('sector') || '').trim()}`, `Horario: ${d.get('hora')}`].join('\n');
+    track('wa_info');
+    const w = window.open('https://wa.me/' + T.wa + '?text=' + encodeURIComponent(txt), '_blank');
+    if (w) w.opener = null;
+  });
   track('visita');
 
   // catálogo

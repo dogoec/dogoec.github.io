@@ -4,7 +4,7 @@ window.TIENDA = {
   nombre: 'Dogo',
   lema: 'Snacks de un solo ingrediente para perros',
   ciudad: 'Quito',                   // [CONFIRMAR]
-  wa: '593998000495',                // WhatsApp de Dogo: aquí llegan todos los pedidos
+  wa: '593988812436',                // WhatsApp de Dogo: aquí llegan todos los pedidos
   horario: 'Lun a sáb · 9:00 a 19:00', // [CONFIRMAR]
   envio: { domicilio: 2.00, gratisDesde: 20 }, // sin Supabase; con Supabase el envío se edita en el panel
   // Base de datos. Vacío = modo demo (pedidos solo en este navegador). Solo va la clave anon, NUNCA service_role (§4.11).
