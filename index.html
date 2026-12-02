@@ -63,6 +63,13 @@ nav.menu .wrap{display:flex;align-items:center;justify-content:space-between;hei
 .btn-carro{background:var(--lima);color:var(--noche);padding:11px 18px;font-size:14px}
 .btn-carro b{background:var(--noche);color:var(--lima);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
 @media (max-width:860px){.menu-links{display:none}}
+.menu-links a.destacado,.paseos-movil{display:inline-flex;align-items:center;gap:7px;color:var(--lima);font-weight:700;padding:6px 13px;border:1.5px solid var(--lima);border-radius:999px;text-decoration:none;transition:background-color .2s,color .2s}
+.menu-links a.destacado{margin:-7px 0}
+.menu-links a.destacado:hover,.paseos-movil:hover{background:var(--lima);color:var(--noche)}
+.destacado i,.paseos-movil i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+.paseos-movil{display:none;font-size:13.5px}
+@media (max-width:860px){.paseos-movil{display:inline-flex;margin-left:auto}}
 @media (max-width:560px){.top .oc{display:none}}
 
 /* hero */
@@ -343,7 +350,8 @@ label.campo{display:grid;gap:6px;font-size:13.5px;font-weight:700}
 
 <nav class="menu" aria-label="Principal"><div class="wrap">
   <a class="logo" href="#" aria-label="Dogo, inicio">dogo<i>.</i></a>
-  <div class="menu-links"><a href="#para-quien">Para quién</a><a href="#catalogo">Catálogo</a><a href="#proceso">Cómo lo hacemos</a><a href="#paseos">Paseos</a><a href="#faq">Preguntas</a></div>
+  <div class="menu-links"><a href="#para-quien">Para quién</a><a href="#catalogo">Catálogo</a><a href="#proceso">Cómo lo hacemos</a><a href="#paseos" class="destacado"><i aria-hidden="true"></i>Paseos</a><a href="#faq">Preguntas</a></div>
+  <a class="paseos-movil" href="#paseos"><i aria-hidden="true"></i>Paseos</a>
   <button class="btn btn-carro" type="button" data-abrir aria-label="Ver mi pedido"><svg class="ico" style="width:18px;height:18px"><use href="#i-carro"/></svg>Pedido <b id="n-carro">0</b></button>
 </div></nav>
 
